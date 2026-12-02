@@ -768,7 +768,6 @@
             });
         }
 
-        // Удаляем всё, чего нет в новой структуре
         function purgeOldData() {
             const newVotesData = {};
             Object.keys(categories).forEach(category => {
@@ -780,19 +779,21 @@
             votesData = newVotesData;
         }
 
+        // Ждём Firebase, и только если не вышло — локально
         async function loadVotes() {
             try {
                 const snapshot = await database.ref('votes').once('value');
                 if (snapshot.exists()) {
                     votesData = snapshot.val();
                     purgeOldData();
+                    console.log('Данные загружены из Firebase');
                 } else {
+                    console.log('В Firebase пусто, создаём новую структуру');
                     initializeVotesData();
                     await saveVotes();
                 }
-                updateVoteButtons();
             } catch (error) {
-                console.error('Ошибка загрузки из Firebase:', error);
+                console.error('Ошибка Firebase, берём из localStorage:', error);
                 const localVotes = localStorage.getItem('dndLeague2026Votes');
                 if (localVotes) {
                     try { votesData = JSON.parse(localVotes); } catch (e) { initializeVotesData(); }
@@ -800,21 +801,8 @@
                 } else {
                     initializeVotesData();
                 }
-                updateVoteButtons();
             }
-        }
-
-        function ensureAllCategoriesExist() {
-            Object.keys(categories).forEach(category => {
-                if (!votesData[category] || typeof votesData[category] !== 'object') {
-                    votesData[category] = {};
-                }
-                getOptionsForCategory(category).forEach(option => {
-                    if (typeof votesData[category][option] !== 'number') {
-                        votesData[category][option] = 0;
-                    }
-                });
-            });
+            updateVoteButtons();
         }
 
         function initializeVotesData() {
@@ -827,13 +815,17 @@
             });
         }
 
+        // Пишем в Firebase и ЖДЁМ результата. В localStorage только резерв.
         async function saveVotes() {
             localStorage.setItem('dndLeague2026Votes', JSON.stringify(votesData));
+            
             try {
                 await database.ref('votes').set(votesData);
+                console.log('Данные сохранены в Firebase');
                 return true;
             } catch (error) {
-                console.error('Ошибка сохранения в Firebase:', error);
+                console.error('ОШИБКА ЗАПИСИ В FIREBASE:', error);
+                showNotification('⚠️ Голос сохранён только на этом устройстве. Причина: нет доступа к Firebase (проверьте Rules).');
                 return false;
             }
         }
@@ -888,9 +880,9 @@
                 
                 updateVoteButtons();
                 if (online) {
-                    showNotification(`✅ Ваш голос за "${nominee}" в номинации "${categories[category]}" сохранен!`);
+                    showNotification(`✅ Ваш голос за "${nominee}" в номинации "${categories[category]}" сохранен в Firebase!`);
                 } else {
-                    showNotification(`✅ Голос за "${nominee}" сохранён локально (оффлайн-режим).`);
+                    showNotification(`⚠️ Голос за "${nominee}" сохранён локально. Проверьте Firebase Rules.`);
                 }
             } catch (error) {
                 console.error('Ошибка голосования:', error);
@@ -926,9 +918,9 @@
                 updateVoteButtons();
                 const names = nominees.join(', ');
                 if (online) {
-                    showNotification(`✅ Ваши голоса за "${names}" в номинации "${categories[category]}" сохранены!`);
+                    showNotification(`✅ Ваши голоса за "${names}" в номинации "${categories[category]}" сохранены в Firebase!`);
                 } else {
-                    showNotification(`✅ Голоса за "${names}" сохранены локально (оффлайн-режим).`);
+                    showNotification(`⚠️ Голоса за "${names}" сохранены локально. Проверьте Firebase Rules.`);
                 }
             } catch (error) {
                 console.error('Ошибка голосования:', error);
@@ -1262,4 +1254,5 @@
         });
     </script>
 </body>
+</html>
 </html>
