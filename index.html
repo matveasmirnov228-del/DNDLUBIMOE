@@ -105,6 +105,7 @@
         }
         .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-danger { background: linear-gradient(to right, var(--danger-color), #b30000); }
         
         .loading {
             display: inline-block;
@@ -595,7 +596,8 @@
                 </div>
                 
                 <div class="admin-actions">
-                    <button class="btn" id="resetVotes">Сбросить все голоса</button>
+                    <button class="btn btn-danger" id="purgeAll">Полностью очистить базу</button>
+                    <button class="btn" id="resetVotes">Сбросить голоса (новая структура)</button>
                     <button class="btn" id="exportData">Экспорт данных</button>
                     <button class="btn" id="refreshResults">Обновить результаты</button>
                 </div>
@@ -718,7 +720,6 @@
             best_campaign: "Лучший кампейн"
         };
 
-        // Категории с мультивыбором
         const multiSelectCategories = {
             meme_of_year: true,
             tg_memes: true,
@@ -767,12 +768,24 @@
             });
         }
 
+        // Удаляем всё, чего нет в новой структуре
+        function purgeOldData() {
+            const newVotesData = {};
+            Object.keys(categories).forEach(category => {
+                newVotesData[category] = {};
+                getOptionsForCategory(category).forEach(option => {
+                    newVotesData[category][option] = (votesData[category] && typeof votesData[category][option] === 'number') ? votesData[category][option] : 0;
+                });
+            });
+            votesData = newVotesData;
+        }
+
         async function loadVotes() {
             try {
                 const snapshot = await database.ref('votes').once('value');
                 if (snapshot.exists()) {
                     votesData = snapshot.val();
-                    ensureAllCategoriesExist();
+                    purgeOldData();
                 } else {
                     initializeVotesData();
                     await saveVotes();
@@ -783,7 +796,7 @@
                 const localVotes = localStorage.getItem('dndLeague2026Votes');
                 if (localVotes) {
                     try { votesData = JSON.parse(localVotes); } catch (e) { initializeVotesData(); }
-                    ensureAllCategoriesExist();
+                    purgeOldData();
                 } else {
                     initializeVotesData();
                 }
@@ -829,7 +842,7 @@
             database.ref('votes').on('value', (snapshot) => {
                 if (snapshot.exists()) {
                     votesData = snapshot.val();
-                    ensureAllCategoriesExist();
+                    purgeOldData();
                     updateVoteButtons();
                     if (document.getElementById('resultsPanel').style.display !== 'none') {
                         updateResultsTable();
@@ -961,6 +974,7 @@
         const resetVotesBtn = document.getElementById('resetVotes');
         const exportDataBtn = document.getElementById('exportData');
         const refreshResultsBtn = document.getElementById('refreshResults');
+        const purgeAllBtn = document.getElementById('purgeAll');
         const categorySelect = document.getElementById('categorySelect');
         const nomineeModal = document.getElementById('nomineeModal');
         const closeModal = document.getElementById('closeModal');
@@ -1052,8 +1066,26 @@
             }
         }
 
+        // Полная очистка базы: удаляем ветку votes и создаём новую структуру
+        purgeAllBtn.addEventListener('click', async () => {
+            if (confirm('⚠️ ВНИМАНИЕ! Это удалит ВСЕ голоса в Firebase (включая старые данные) и создаст новую структуру. Продолжить?')) {
+                try {
+                    await database.ref('votes').remove();
+                    initializeVotesData();
+                    await saveVotes();
+                    localStorage.removeItem('dndLeague2026Voted');
+                    updateResultsTable();
+                    updateVoteButtons();
+                    showNotification('🗑️ База полностью очищена и пересоздана!');
+                } catch (error) {
+                    console.error('Ошибка очистки:', error);
+                    showNotification('❌ Не удалось очистить базу. Проверьте правила Firebase.');
+                }
+            }
+        });
+
         resetVotesBtn.addEventListener('click', () => {
-            if (confirm('⚠️ ВНИМАНИЕ! Вы уверены, что хотите сбросить ВСЕ голоса? Это действие нельзя отменить и все данные будут потеряны!')) {
+            if (confirm('⚠️ ВНИМАНИЕ! Сбросить все голоса в новой структуре? Старые ключи будут удалены.')) {
                 initializeVotesData();
                 saveVotes();
                 localStorage.removeItem('dndLeague2026Voted');
