@@ -793,89 +793,87 @@
         }
 
         async function loadVotes() {
-            try {
-                const snapshot = await database.ref('votes').once('value');
-                if (snapshot.exists()) {
-                    const raw = snapshot.val();
-                    const decoded = {};
-                    Object.keys(raw).forEach(category => {
-                        decoded[category] = {};
-                        Object.keys(raw[category]).forEach(key => {
-                            decoded[category][decodeKey(key)] = raw[category][key];
-                        });
-                    });
-                    votesData = decoded;
-                    purgeOldData();
-                    console.log('Данные загружены из Firebase');
-                } else {
-                    initializeVotesData();
-                    await saveVotes();
-                }
-            } catch (error) {
-                console.error('Ошибка Firebase, берём из localStorage:', error);
-                const localVotes = localStorage.getItem('dndLeague2026Votes');
-                if (localVotes) {
-                    try { votesData = JSON.parse(localVotes); } catch (e) { initializeVotesData(); }
-                    purgeOldData();
-                } else {
-                    initializeVotesData();
-                }
-            }
+    try {
+        const snapshot = await database.ref('votes').once('value');
+        if (snapshot.exists()) {
+            const raw = snapshot.val();
+            const decoded = {};
+            Object.keys(raw).forEach(category => {
+                decoded[category] = {};
+                Object.keys(raw[category]).forEach(key => {
+                    decoded[category][decodeKey(key)] = raw[category][key];
+                });
+            });
+            votesData = decoded;
+            purgeOldData();
+            console.log('Данные загружены из Firebase');
+        } else {
+            initializeVotesData();
+            await saveVotes();
+        }
+    } catch (error) {
+        console.error('Ошибка Firebase, берём из localStorage:', error);
+        const localVotes = localStorage.getItem('dndLeague2026Votes');
+        if (localVotes) {
+            try { votesData = JSON.parse(localVotes); } catch (e) { initializeVotesData(); }
+            purgeOldData();
+        } else {
+            initializeVotesData();
+        }
+    }
+    updateVoteButtons();
+}
+
+        function encodeKey(key) {
+    return encodeURIComponent(key);
+}
+function decodeKey(key) {
+    try { return decodeURIComponent(key); } catch (e) { return key; }
+}
+
+async function saveVotes() {
+    localStorage.setItem('dndLeague2026Votes', JSON.stringify(votesData));
+    
+    // Кодируем все ключи перед отправкой в Firebase
+    const encoded = {};
+    Object.keys(votesData).forEach(category => {
+        encoded[category] = {};
+        Object.keys(votesData[category]).forEach(key => {
+            encoded[category][encodeKey(key)] = votesData[category][key];
+        });
+    });
+
+    try {
+        await database.ref('votes').set(encoded);
+        console.log('Данные сохранены в Firebase');
+        return true;
+    } catch (error) {
+        console.error('ОШИБКА ЗАПИСИ В FIREBASE:', error);
+        showNotification('⚠️ Голос сохранён только на этом устройстве.');
+        return false;
+    }
+}
+
+       function setupRealtimeSync() {
+    database.ref('votes').on('value', (snapshot) => {
+        if (snapshot.exists()) {
+            const raw = snapshot.val();
+            const decoded = {};
+            Object.keys(raw).forEach(category => {
+                decoded[category] = {};
+                Object.keys(raw[category]).forEach(key => {
+                    decoded[category][decodeKey(key)] = raw[category][key];
+                });
+            });
+            votesData = decoded;
+            purgeOldData();
             updateVoteButtons();
-        }
-
-        function initializeVotesData() {
-            votesData = {};
-            Object.keys(categories).forEach(category => {
-                votesData[category] = {};
-                getOptionsForCategory(category).forEach(option => {
-                    votesData[category][option] = 0;
-                });
-            });
-        }
-
-        async function saveVotes() {
-            localStorage.setItem('dndLeague2026Votes', JSON.stringify(votesData));
-            
-            const encoded = {};
-            Object.keys(votesData).forEach(category => {
-                encoded[category] = {};
-                Object.keys(votesData[category]).forEach(key => {
-                    encoded[category][encodeKey(key)] = votesData[category][key];
-                });
-            });
-
-            try {
-                await database.ref('votes').set(encoded);
-                console.log('Данные сохранены в Firebase');
-                return true;
-            } catch (error) {
-                console.error('ОШИБКА ЗАПИСИ В FIREBASE:', error);
-                showNotification('⚠️ Голос сохранён только на этом устройстве. Причина: нет доступа к Firebase.');
-                return false;
+            if (document.getElementById('resultsPanel').style.display !== 'none') {
+                updateResultsTable();
             }
         }
-
-        function setupRealtimeSync() {
-            database.ref('votes').on('value', (snapshot) => {
-                if (snapshot.exists()) {
-                    const raw = snapshot.val();
-                    const decoded = {};
-                    Object.keys(raw).forEach(category => {
-                        decoded[category] = {};
-                        Object.keys(raw[category]).forEach(key => {
-                            decoded[category][decodeKey(key)] = raw[category][key];
-                        });
-                    });
-                    votesData = decoded;
-                    purgeOldData();
-                    updateVoteButtons();
-                    if (document.getElementById('resultsPanel').style.display !== 'none') {
-                        updateResultsTable();
-                    }
-                }
-            });
-        }
+    });
+}
 
         function updateVoteButtons() {
             const votedCategories = JSON.parse(localStorage.getItem('dndLeague2026Voted') || '{}');
