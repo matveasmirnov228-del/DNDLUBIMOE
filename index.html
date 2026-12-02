@@ -617,7 +617,7 @@
 
     <script>
         // ============================================================
-        // FIREBASE — реальные ключи из вашего проекта
+        // FIREBASE
         // ============================================================
         const firebaseConfig = {
             apiKey: "AIzaSyDXOrtI5VatCfK08c_z0OsK-dFfxZM7XU8",
@@ -751,6 +751,14 @@
             }
         }
 
+        // Кодирование/декодирование ключей для Firebase
+        function encodeKey(key) {
+            return encodeURIComponent(key);
+        }
+        function decodeKey(key) {
+            try { return decodeURIComponent(key); } catch (e) { return key; }
+        }
+
         let votesData = {};
         let isOnline = false;
 
@@ -773,22 +781,33 @@
             Object.keys(categories).forEach(category => {
                 newVotesData[category] = {};
                 getOptionsForCategory(category).forEach(option => {
-                    newVotesData[category][option] = (votesData[category] && typeof votesData[category][option] === 'number') ? votesData[category][option] : 0;
+                    let val = 0;
+                    if (votesData[category]) {
+                        if (typeof votesData[category][option] === 'number') val = votesData[category][option];
+                        else if (typeof votesData[category][encodeKey(option)] === 'number') val = votesData[category][encodeKey(option)];
+                    }
+                    newVotesData[category][option] = val;
                 });
             });
             votesData = newVotesData;
         }
 
-        // Ждём Firebase, и только если не вышло — локально
         async function loadVotes() {
             try {
                 const snapshot = await database.ref('votes').once('value');
                 if (snapshot.exists()) {
-                    votesData = snapshot.val();
+                    const raw = snapshot.val();
+                    const decoded = {};
+                    Object.keys(raw).forEach(category => {
+                        decoded[category] = {};
+                        Object.keys(raw[category]).forEach(key => {
+                            decoded[category][decodeKey(key)] = raw[category][key];
+                        });
+                    });
+                    votesData = decoded;
                     purgeOldData();
                     console.log('Данные загружены из Firebase');
                 } else {
-                    console.log('В Firebase пусто, создаём новую структуру');
                     initializeVotesData();
                     await saveVotes();
                 }
@@ -815,17 +834,24 @@
             });
         }
 
-        // Пишем в Firebase и ЖДЁМ результата. В localStorage только резерв.
         async function saveVotes() {
             localStorage.setItem('dndLeague2026Votes', JSON.stringify(votesData));
             
+            const encoded = {};
+            Object.keys(votesData).forEach(category => {
+                encoded[category] = {};
+                Object.keys(votesData[category]).forEach(key => {
+                    encoded[category][encodeKey(key)] = votesData[category][key];
+                });
+            });
+
             try {
-                await database.ref('votes').set(votesData);
+                await database.ref('votes').set(encoded);
                 console.log('Данные сохранены в Firebase');
                 return true;
             } catch (error) {
                 console.error('ОШИБКА ЗАПИСИ В FIREBASE:', error);
-                showNotification('⚠️ Голос сохранён только на этом устройстве. Причина: нет доступа к Firebase (проверьте Rules).');
+                showNotification('⚠️ Голос сохранён только на этом устройстве. Причина: нет доступа к Firebase.');
                 return false;
             }
         }
@@ -833,7 +859,15 @@
         function setupRealtimeSync() {
             database.ref('votes').on('value', (snapshot) => {
                 if (snapshot.exists()) {
-                    votesData = snapshot.val();
+                    const raw = snapshot.val();
+                    const decoded = {};
+                    Object.keys(raw).forEach(category => {
+                        decoded[category] = {};
+                        Object.keys(raw[category]).forEach(key => {
+                            decoded[category][decodeKey(key)] = raw[category][key];
+                        });
+                    });
+                    votesData = decoded;
                     purgeOldData();
                     updateVoteButtons();
                     if (document.getElementById('resultsPanel').style.display !== 'none') {
@@ -880,9 +914,9 @@
                 
                 updateVoteButtons();
                 if (online) {
-                    showNotification(`✅ Ваш голос за "${nominee}" в номинации "${categories[category]}" сохранен в Firebase!`);
+                    showNotification(`✅ Ваш голос за "${nominee}" сохранен в Firebase!`);
                 } else {
-                    showNotification(`⚠️ Голос за "${nominee}" сохранён локально. Проверьте Firebase Rules.`);
+                    showNotification(`⚠️ Голос сохранён локально. Проверьте Firebase Rules.`);
                 }
             } catch (error) {
                 console.error('Ошибка голосования:', error);
@@ -918,9 +952,9 @@
                 updateVoteButtons();
                 const names = nominees.join(', ');
                 if (online) {
-                    showNotification(`✅ Ваши голоса за "${names}" в номинации "${categories[category]}" сохранены в Firebase!`);
+                    showNotification(`✅ Ваши голоса за "${names}" сохранены в Firebase!`);
                 } else {
-                    showNotification(`⚠️ Голоса за "${names}" сохранены локально. Проверьте Firebase Rules.`);
+                    showNotification(`⚠️ Голоса сохранены локально. Проверьте Firebase Rules.`);
                 }
             } catch (error) {
                 console.error('Ошибка голосования:', error);
@@ -1058,9 +1092,8 @@
             }
         }
 
-        // Полная очистка базы: удаляем ветку votes и создаём новую структуру
         purgeAllBtn.addEventListener('click', async () => {
-            if (confirm('⚠️ ВНИМАНИЕ! Это удалит ВСЕ голоса в Firebase (включая старые данные) и создаст новую структуру. Продолжить?')) {
+            if (confirm('⚠️ ВНИМАНИЕ! Это удалит ВСЕ голоса в Firebase и создаст новую структуру. Продолжить?')) {
                 try {
                     await database.ref('votes').remove();
                     initializeVotesData();
@@ -1254,5 +1287,4 @@
         });
     </script>
 </body>
-</html>
 </html>
