@@ -343,6 +343,23 @@
         .multi-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
         .multi-actions .btn { flex: 1; min-width: 180px; }
         
+        .nominee-img-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            background: #2a2a2a;
+        }
+        .nominee-with-img {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-align: left;
+            width: 100%;
+        }
+        .nominee-with-img span { flex: 1; }
+        
         footer { background: linear-gradient(135deg, var(--secondary-color), var(--dark-color)); padding: 3rem 2rem; text-align: center; }
         .footer-content { max-width: 1200px; margin: 0 auto; }
         .footer-logo { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
@@ -457,13 +474,30 @@
             </div>
             
             <div class="nomination-category">
-                <h3 class="nomination-title">Персонажи</h3>
+                <h3 class="nomination-title">Кампейн Дани</h3>
                 <div class="nominees-grid">
-                    <div class="nominee-card"><div class="nominee-info"><h3>Любимый персонаж</h3><button class="vote-btn" data-category="favorite_character">Голосовать</button></div></div>
-                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший ролевик</h3><button class="vote-btn" data-category="best_roleplayer">Голосовать</button></div></div>
-                    <div class="nominee-card"><div class="nominee-info"><h3>Любители поебаться</h3><button class="vote-btn" data-category="lovers">Голосовать</button></div></div>
-                    <div class="nominee-card"><div class="nominee-info"><h3>Самый добрый</h3><button class="vote-btn" data-category="kindest">Голосовать</button></div></div>
-                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший внешний вид персонажа</h3><button class="vote-btn" data-category="best_look">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Любимый персонаж (Даня)</h3><button class="vote-btn" data-category="dan_favorite_character">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший ролевик (Даня)</h3><button class="vote-btn" data-category="dan_best_roleplayer">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Любители поебаться (Даня)</h3><button class="vote-btn" data-category="dan_lovers">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Самый добрый (Даня)</h3><button class="vote-btn" data-category="dan_kindest">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший внешний вид (Даня)</h3><button class="vote-btn" data-category="dan_best_look">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший NPC (Даня)</h3><button class="vote-btn" data-category="dan_best_npc">Голосовать (мультивыбор)</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Дуо года (Даня)</h3><button class="vote-btn" data-category="dan_duo_of_year">Голосовать (мультивыбор)</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Пати года (Даня)</h3><button class="vote-btn" data-category="dan_party_of_year">Голосовать (мультивыбор)</button></div></div>
+                </div>
+            </div>
+            
+            <div class="nomination-category">
+                <h3 class="nomination-title">Кампейн Марины</h3>
+                <div class="nominees-grid">
+                    <div class="nominee-card"><div class="nominee-info"><h3>Любимый персонаж (Марина)</h3><button class="vote-btn" data-category="mar_favorite_character">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший ролевик (Марина)</h3><button class="vote-btn" data-category="mar_best_roleplayer">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Любители поебаться (Марина)</h3><button class="vote-btn" data-category="mar_lovers">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Самый добрый (Марина)</h3><button class="vote-btn" data-category="mar_kindest">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший внешний вид (Марина)</h3><button class="vote-btn" data-category="mar_best_look">Голосовать</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший NPC (Марина)</h3><button class="vote-btn" data-category="mar_best_npc">Голосовать (мультивыбор)</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Дуо года (Марина)</h3><button class="vote-btn" data-category="mar_duo_of_year">Голосовать (мультивыбор)</button></div></div>
+                    <div class="nominee-card"><div class="nominee-info"><h3>Пати года (Марина)</h3><button class="vote-btn" data-category="mar_party_of_year">Голосовать (мультивыбор)</button></div></div>
                 </div>
             </div>
             
@@ -476,8 +510,6 @@
                     <div class="nominee-card"><div class="nominee-info"><h3>Мужчина года</h3><button class="vote-btn" data-category="man_of_year">Голосовать</button></div></div>
                     <div class="nominee-card"><div class="nominee-info"><h3>Прорыв года</h3><button class="vote-btn" data-category="breakthrough_of_year">Голосовать</button></div></div>
                     <div class="nominee-card"><div class="nominee-info"><h3>Стиль года</h3><button class="vote-btn" data-category="style_of_year">Голосовать</button></div></div>
-                    <div class="nominee-card"><div class="nominee-info"><h3>Дуо года</h3><button class="vote-btn" data-category="duo_of_year">Голосовать (мультивыбор)</button></div></div>
-                    <div class="nominee-card"><div class="nominee-info"><h3>Пати года</h3><button class="vote-btn" data-category="party_of_year">Голосовать (мультивыбор)</button></div></div>
                     <div class="nominee-card"><div class="nominee-info"><h3>Соня года</h3><button class="vote-btn" data-category="sleeper_of_year">Голосовать</button></div></div>
                     <div class="nominee-card"><div class="nominee-info"><h3>Худший игрок</h3><button class="vote-btn" data-category="worst_player">Голосовать</button></div></div>
                 </div>
@@ -488,7 +520,6 @@
                 <div class="nominees-grid">
                     <div class="nominee-card"><div class="nominee-info"><h3>Лучший DM</h3><button class="vote-btn" data-category="best_dm">Голосовать</button></div></div>
                     <div class="nominee-card"><div class="nominee-info"><h3>Лучший сюжет</h3><button class="vote-btn" data-category="best_plot">Голосовать</button></div></div>
-                    <div class="nominee-card"><div class="nominee-info"><h3>Лучший NPC</h3><button class="vote-btn" data-category="best_npc">Голосовать (мультивыбор)</button></div></div>
                     <div class="nominee-card"><div class="nominee-info"><h3>Лучший босс</h3><button class="vote-btn" data-category="best_boss">Голосовать</button></div></div>
                     <div class="nominee-card"><div class="nominee-info"><h3>Лучший кампейн</h3><button class="vote-btn" data-category="best_campaign">Голосовать</button></div></div>
                 </div>
@@ -550,28 +581,6 @@
                     <label for="categorySelect">Выберите номинацию для просмотра результатов:</label>
                     <select id="categorySelect" class="form-group input">
                         <option value="all">Все номинации (общий обзор)</option>
-                        <option value="meme_of_year">Мем года</option>
-                        <option value="tg_memes">ТГ Мемы</option>
-                        <option value="favorite_character">Любимый персонаж</option>
-                        <option value="best_roleplayer">Лучший ролевик</option>
-                        <option value="lovers">Любители поебаться</option>
-                        <option value="kindest">Самый добрый</option>
-                        <option value="best_look">Лучший внешний вид персонажа</option>
-                        <option value="drum_keeper">Хранитель драммиков</option>
-                        <option value="bore_of_year">Зануда года</option>
-                        <option value="woman_of_year">Женщина года</option>
-                        <option value="man_of_year">Мужчина года</option>
-                        <option value="breakthrough_of_year">Прорыв года</option>
-                        <option value="style_of_year">Стиль года</option>
-                        <option value="duo_of_year">Дуо года</option>
-                        <option value="party_of_year">Пати года</option>
-                        <option value="sleeper_of_year">Соня года</option>
-                        <option value="worst_player">Худший игрок</option>
-                        <option value="best_dm">Лучший DM</option>
-                        <option value="best_plot">Лучший сюжет</option>
-                        <option value="best_npc">Лучший NPC</option>
-                        <option value="best_boss">Лучший босс</option>
-                        <option value="best_campaign">Лучший кампейн</option>
                     </select>
                 </div>
                 
@@ -597,7 +606,7 @@
                 
                 <div class="admin-actions">
                     <button class="btn btn-danger" id="purgeAll">Полностью очистить базу</button>
-                    <button class="btn" id="resetVotes">Сбросить голоса (новая структура)</button>
+                    <button class="btn" id="resetVotes">Сбросить голоса</button>
                     <button class="btn" id="exportData">Экспорт данных</button>
                     <button class="btn" id="refreshResults">Обновить результаты</button>
                 </div>
@@ -632,26 +641,47 @@
         firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
 
-        // ---------- Данные ----------
-        const characters = [
+        // ============================================================
+        // 🔥 КАРТИНКИ — ВСТАВЬТЕ СВОИ ПРЯМЫЕ ССЫЛКИ (i.imgur.com/...)
+        // ============================================================
+        const images = {
+            // Кампейн Марины (NPC)
+            "Ванора": "https://imgur.com/a/PToWBLS",
+            "Вивиан де Голь": "https://imgur.com/a/PvbsajA",
+            "Кэтрин Блэк": "https://imgur.com/a/lLv1sjw",
+            "Луи": "https://imgur.com/a/N6i9X4B",
+            "Мизери": "https://imgur.com/a/CJTJzxX",
+            "Некий Мистер Т": "https://imgur.com/a/bygIrPJ",
+            "Энни": "https://imgur.com/a/vJvHfmo",
+            "Ясмин": "https://imgur.com/a/KtWcQDE"
+        };
+
+        // ----- Персонажи (Кампейн Дани) -----
+        const danCharacters = [
             "Родрик", "Эзреаль", "Джуд", "Орион Пакс", "Офион", "Гораг", "Аннабель",
             "Розария", "Теоши", "Юнна", "Генрих (и его 20 имён)", "Альфая", "Луна",
             "Арлин", "Эссель"
         ];
 
-        const npcList = [
-            "Художник", "Настоящий Виктор", "Изабелла", "Некий Мистер Т", "Ясмин",
-            "Макс Максбетов", "Кэтрин Блэк", "Пепе", "Шнеле", "Ватафа", "Энни",
-            "Луи", "Мизери", "Вивиан де Голль", "Эссель", "Веном", "Карнаж",
-            "Клеопатра", "Маргарита", "Кристина", "Кристофер", "Элизабет",
-            "Эксандрия", "Мойша", "Мегамозг", "Карл (Канни Вест)", "Бартоло",
-            "Мориса", "Сархиль", "Златоуст", "Патриарх Кассий", "Селекционер",
-            "Тиолье", "Бальмунг", "Лорд Эйфенрил", "Ванора", "Матвей Смирнов",
-            "Нестор", "Кирдор", "Тёмный Виктор", "Лже-Виктор", "Горацио",
-            "Мешочник", "Меч", "Энни", "Люциус", "Цыган", "Кирдор", "Виктория",
-            "Эден", "Аврора", "Сид", "Лидия", "Марта", "Джон", "Сайлас"
+        // ----- Персонажи (Кампейн Марины) -----
+        const marCharacters = [
+            "Родрик", "Эзреаль", "Джуд", "Орион Пакс", "Офион", "Гораг", "Аннабель",
+            "Розария", "Теоши", "Юнна", "Генрих (и его 20 имён)", "Альфая", "Луна",
+            "Арлин", "Эссель"
         ];
 
+        // ----- NPC Дани (пример, если есть — добавьте) -----
+        const danNpcList = [
+            "Художник", "Настоящий Виктор", "Изабелла"
+        ];
+
+        // ----- NPC Марины (ваши 8) -----
+        const marNpcList = [
+            "Ванора", "Вивиан де Голь", "Кэтрин Блэк", "Луи",
+            "Мизери", "Некий Мистер Т", "Энни", "Ясмин"
+        ];
+
+        // ----- Мемы -----
         const memeOptions = [
             "Мы входим (Джуд)",
             "Ебанный шкаф никуда не помещаюсь (Орион Пакс)",
@@ -668,23 +698,32 @@
         ];
 
         const tgMemesOptions = ["Розария", "Аннабель"];
-
         const worstPlayerOptions = ["Мускат", "Ванесса", "Педролин"];
         const plotOptions = ["Валона", "Греймор", "1 АКТ Порно приключения"];
         const bossOptions = ["Художник"];
         const campaignOptions = ["Дани", "Марины"];
         const dmOptions = ["Марина", "Даня"];
 
-        const duoOfYearOptions = [
-            "Аннабель Родрик",
-            "Розария Офион",
-            "Аннабель Виктор",
-            "Аннабель Эзреаль",
-            "Офион Гораг",
-            "Арлин Эзреаль"
+        const danDuoOptions = [
+            "Аннабель Родрик", "Розария Офион", "Аннабель Виктор",
+            "Аннабель Эзреаль", "Офион Гораг", "Арлин Эзреаль"
+        ];
+        const marDuoOptions = [
+            "Аннабель Родрик", "Розария Офион", "Аннабель Виктор",
+            "Аннабель Эзреаль", "Офион Гораг", "Арлин Эзреаль"
         ];
 
-        const partyOfYearOptions = [
+        const danPartyOptions = [
+            "Джуд, Теоши, Генрих, Юнна",
+            "Орион, Луна, Генрих, Юнна",
+            "Орион, Луна, Альфая, Юнна",
+            "Родрик, Аннабель, Розария, Офион",
+            "Родрик, Аннабель, Розария, Офион, Гораг, Эссель",
+            "Эзреаль, Родрик, Аннабель, Розария, Офион, Арлин",
+            "Эзреаль, Аннабель, Розария, Арлин",
+            "Эзреаль, Аннабель, Розария"
+        ];
+        const marPartyOptions = [
             "Джуд, Теоши, Генрих, Юнна",
             "Орион, Луна, Генрих, Юнна",
             "Орион, Луна, Альфая, Юнна",
@@ -698,24 +737,32 @@
         const categories = {
             meme_of_year: "Мем года",
             tg_memes: "ТГ Мемы",
-            favorite_character: "Любимый персонаж",
-            best_roleplayer: "Лучший ролевик",
-            lovers: "Любители поебаться",
-            kindest: "Самый добрый",
-            best_look: "Лучший внешний вид персонажа",
+            dan_favorite_character: "Любимый персонаж (Даня)",
+            dan_best_roleplayer: "Лучший ролевик (Даня)",
+            dan_lovers: "Любители поебаться (Даня)",
+            dan_kindest: "Самый добрый (Даня)",
+            dan_best_look: "Лучший внешний вид (Даня)",
+            dan_best_npc: "Лучший NPC (Даня)",
+            dan_duo_of_year: "Дуо года (Даня)",
+            dan_party_of_year: "Пати года (Даня)",
+            mar_favorite_character: "Любимый персонаж (Марина)",
+            mar_best_roleplayer: "Лучший ролевик (Марина)",
+            mar_lovers: "Любители поебаться (Марина)",
+            mar_kindest: "Самый добрый (Марина)",
+            mar_best_look: "Лучший внешний вид (Марина)",
+            mar_best_npc: "Лучший NPC (Марина)",
+            mar_duo_of_year: "Дуо года (Марина)",
+            mar_party_of_year: "Пати года (Марина)",
             drum_keeper: "Хранитель драммиков",
             bore_of_year: "Зануда года",
             woman_of_year: "Женщина года",
             man_of_year: "Мужчина года",
             breakthrough_of_year: "Прорыв года",
             style_of_year: "Стиль года",
-            duo_of_year: "Дуо года",
-            party_of_year: "Пати года",
             sleeper_of_year: "Соня года",
             worst_player: "Худший игрок",
             best_dm: "Лучший DM",
             best_plot: "Лучший сюжет",
-            best_npc: "Лучший NPC",
             best_boss: "Лучший босс",
             best_campaign: "Лучший кампейн"
         };
@@ -723,43 +770,59 @@
         const multiSelectCategories = {
             meme_of_year: true,
             tg_memes: true,
-            best_npc: true,
-            duo_of_year: true,
-            party_of_year: true
+            dan_best_npc: true,
+            dan_duo_of_year: true,
+            dan_party_of_year: true,
+            mar_best_npc: true,
+            mar_duo_of_year: true,
+            mar_party_of_year: true
         };
 
         function getOptionsForCategory(category) {
             switch (category) {
                 case 'meme_of_year': return memeOptions;
                 case 'tg_memes': return tgMemesOptions;
-                case 'best_npc': return npcList;
-                case 'worst_player': return worstPlayerOptions;
+                case 'dan_favorite_character': return danCharacters;
+                case 'dan_best_roleplayer': return danCharacters;
+                case 'dan_lovers': return danCharacters;
+                case 'dan_kindest': return danCharacters;
+                case 'dan_best_look': return danCharacters;
+                case 'dan_best_npc': return danNpcList;
+                case 'dan_duo_of_year': return danDuoOptions;
+                case 'dan_party_of_year': return danPartyOptions;
+                case 'mar_favorite_character': return marCharacters;
+                case 'mar_best_roleplayer': return marCharacters;
+                case 'mar_lovers': return marCharacters;
+                case 'mar_kindest': return marCharacters;
+                case 'mar_best_look': return marCharacters;
+                case 'mar_best_npc': return marNpcList;
+                case 'mar_duo_of_year': return marDuoOptions;
+                case 'mar_party_of_year': return marPartyOptions;
+                case 'drum_keeper':
+                case 'bore_of_year':
+                case 'woman_of_year':
+                case 'man_of_year':
+                case 'breakthrough_of_year':
+                case 'style_of_year':
+                case 'sleeper_of_year':
+                case 'worst_player':
+                    return worstPlayerOptions;
+                case 'best_dm': return dmOptions;
                 case 'best_plot': return plotOptions;
                 case 'best_boss': return bossOptions;
                 case 'best_campaign': return campaignOptions;
-                case 'best_dm': return dmOptions;
-                case 'duo_of_year': return duoOfYearOptions;
-                case 'party_of_year': return partyOfYearOptions;
-                case 'favorite_character':
-                case 'best_roleplayer':
-                case 'lovers':
-                case 'kindest':
-                case 'best_look':
-                    return characters;
-                default:
-                    return characters;
+                default: return danCharacters;
             }
         }
 
-        // 🔥 Кодирование ключей: заменяем ВСЕ запрещённые символы, включая точку
         function encodeKey(key) {
             return encodeURIComponent(key)
-                .replace(/\./g, '%2E')   // точка
-                .replace(/#/g, '%23')    // решётка
-                .replace(/\$/g, '%24')   // доллар
-                .replace(/\//g, '%2F')   // слэш
-                .replace(/\[/g, '%5B')   // [
-                .replace(/\]/g, '%5D');  // ]
+                .replace(/\./g, '%2E')
+                .replace(/#/g, '%23')
+                .replace(/\$/g, '%24')
+                .replace(/\//g, '%2F')
+                .replace(/\[/g, '%5B')
+                .replace(/\]/g, '%5D');
         }
         function decodeKey(key) {
             try { return decodeURIComponent(key); } catch (e) { return key; }
@@ -838,6 +901,7 @@
                 }
             }
             updateVoteButtons();
+            populateCategorySelect();
         }
 
         async function saveVotes() {
@@ -897,6 +961,126 @@
                     button.disabled = false;
                 }
             });
+        }
+
+        function getImageForName(name) {
+            return images[name] || '';
+        }
+
+        function openSingleSelectModal(category) {
+            modalTitle.textContent = `Выберите номинанта: ${categories[category]}`;
+            nomineeList.innerHTML = '';
+            
+            const options = getOptionsForCategory(category);
+            if (!options || options.length === 0) {
+                showNotification('⚠️ В этой номинации пока нет вариантов.');
+                return;
+            }
+            
+            options.forEach(option => {
+                const nomineeButton = document.createElement('button');
+                nomineeButton.className = 'vote-btn';
+                nomineeButton.style.margin = '0.5rem';
+                nomineeButton.style.width = 'calc(100% - 1rem)';
+                nomineeButton.style.fontSize = '1.1rem';
+                nomineeButton.style.padding = '1rem';
+                nomineeButton.style.display = 'flex';
+                nomineeButton.style.alignItems = 'center';
+                nomineeButton.style.gap = '0.8rem';
+                nomineeButton.style.textAlign = 'left';
+                
+                const imgUrl = getImageForName(option);
+                if (imgUrl) {
+                    const img = document.createElement('img');
+                    img.src = imgUrl;
+                    img.className = 'nominee-img-thumb';
+                    img.onerror = () => { img.style.display = 'none'; };
+                    nomineeButton.appendChild(img);
+                }
+                const span = document.createElement('span');
+                span.textContent = option;
+                nomineeButton.appendChild(span);
+                
+                nomineeButton.addEventListener('click', () => {
+                    voteForNominee(category, option);
+                    nomineeModal.style.display = 'none';
+                });
+                nomineeList.appendChild(nomineeButton);
+            });
+            
+            nomineeModal.style.display = 'block';
+        }
+
+        function openMultiSelectModal(category) {
+            modalTitle.textContent = `Выберите номинантов: ${categories[category]} (можно несколько)`;
+            nomineeList.innerHTML = '';
+            
+            const options = getOptionsForCategory(category);
+            if (!options || options.length === 0) {
+                showNotification('⚠️ В этой номинации пока нет вариантов.');
+                return;
+            }
+            
+            const listWrapper = document.createElement('div');
+            listWrapper.className = 'multi-select-list';
+            
+            const selected = new Set();
+            
+            options.forEach(option => {
+                const label = document.createElement('label');
+                label.className = 'multi-option';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.value = option;
+                cb.addEventListener('change', () => {
+                    if (cb.checked) { selected.add(option); label.classList.add('selected'); }
+                    else { selected.delete(option); label.classList.remove('selected'); }
+                });
+                
+                const imgUrl = getImageForName(option);
+                if (imgUrl) {
+                    const img = document.createElement('img');
+                    img.src = imgUrl;
+                    img.className = 'nominee-img-thumb';
+                    img.onerror = () => { img.style.display = 'none'; };
+                    label.appendChild(img);
+                }
+                
+                const span = document.createElement('span');
+                span.textContent = option;
+                label.appendChild(cb);
+                label.appendChild(span);
+                listWrapper.appendChild(label);
+            });
+            
+            nomineeList.appendChild(listWrapper);
+            
+            const actions = document.createElement('div');
+            actions.className = 'multi-actions';
+            
+            const confirmBtn = document.createElement('button');
+            confirmBtn.className = 'btn';
+            confirmBtn.textContent = 'Подтвердить голос';
+            confirmBtn.addEventListener('click', () => {
+                if (selected.size === 0) {
+                    showNotification('⚠️ Выберите хотя бы одного!');
+                    return;
+                }
+                voteForMultiple(category, Array.from(selected));
+                nomineeModal.style.display = 'none';
+            });
+            
+            const cancelBtn = document.createElement('button');
+            cancelBtn.className = 'btn';
+            cancelBtn.textContent = 'Отмена';
+            cancelBtn.style.background = 'linear-gradient(to right, var(--secondary-color), var(--secondary-color))';
+            cancelBtn.addEventListener('click', () => { nomineeModal.style.display = 'none'; });
+            
+            actions.appendChild(confirmBtn);
+            actions.appendChild(cancelBtn);
+            nomineeList.appendChild(actions);
+            
+            nomineeModal.style.display = 'block';
         }
 
         async function voteForNominee(category, nominee) {
@@ -1036,6 +1220,16 @@
             }
         });
 
+        function populateCategorySelect() {
+            categorySelect.innerHTML = '<option value="all">Все номинации (общий обзор)</option>';
+            Object.keys(categories).forEach(key => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = categories[key];
+                categorySelect.appendChild(opt);
+            });
+        }
+
         function updateResultsTable() {
             const resultsBody = document.getElementById('resultsBody');
             resultsBody.innerHTML = '';
@@ -1070,10 +1264,14 @@
             } else {
                 sortedNominees.forEach(([nominee, votes], index) => {
                     const percentage = totalVotes > 0 ? (votes / totalVotes) * 100 : 0;
+                    const imgUrl = getImageForName(nominee);
                     const row = document.createElement('tr');
                     row.innerHTML = `
                         <td style="font-weight: bold; color: ${getPlaceColor(index + 1)}">${index + 1}</td>
-                        <td style="font-weight: 600;">${nominee}</td>
+                        <td style="font-weight: 600; display: flex; align-items: center; gap: 0.6rem;">
+                            ${imgUrl ? `<img src="${imgUrl}" class="nominee-img-thumb" onerror="this.style.display='none'">` : ''}
+                            ${nominee}
+                        </td>
                         <td style="font-weight: bold; color: var(--accent-color)">${votes}</td>
                         <td style="font-weight: 600;">${percentage.toFixed(1)}%</td>
                         <td>
@@ -1144,96 +1342,6 @@
         });
 
         categorySelect.addEventListener('change', updateResultsTable);
-
-        function openSingleSelectModal(category) {
-            modalTitle.textContent = `Выберите номинанта: ${categories[category]}`;
-            nomineeList.innerHTML = '';
-            
-            const options = getOptionsForCategory(category);
-            if (!options || options.length === 0) {
-                showNotification('⚠️ В этой номинации пока нет вариантов.');
-                return;
-            }
-            
-            options.forEach(option => {
-                const nomineeButton = document.createElement('button');
-                nomineeButton.className = 'vote-btn';
-                nomineeButton.textContent = option;
-                nomineeButton.style.margin = '0.5rem';
-                nomineeButton.style.width = 'calc(100% - 1rem)';
-                nomineeButton.style.fontSize = '1.1rem';
-                nomineeButton.style.padding = '1rem';
-                nomineeButton.addEventListener('click', () => {
-                    voteForNominee(category, option);
-                    nomineeModal.style.display = 'none';
-                });
-                nomineeList.appendChild(nomineeButton);
-            });
-            
-            nomineeModal.style.display = 'block';
-        }
-
-        function openMultiSelectModal(category) {
-            modalTitle.textContent = `Выберите номинантов: ${categories[category]} (можно несколько)`;
-            nomineeList.innerHTML = '';
-            
-            const options = getOptionsForCategory(category);
-            if (!options || options.length === 0) {
-                showNotification('⚠️ В этой номинации пока нет вариантов.');
-                return;
-            }
-            
-            const listWrapper = document.createElement('div');
-            listWrapper.className = 'multi-select-list';
-            
-            const selected = new Set();
-            
-            options.forEach(option => {
-                const label = document.createElement('label');
-                label.className = 'multi-option';
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.value = option;
-                cb.addEventListener('change', () => {
-                    if (cb.checked) { selected.add(option); label.classList.add('selected'); }
-                    else { selected.delete(option); label.classList.remove('selected'); }
-                });
-                const span = document.createElement('span');
-                span.textContent = option;
-                label.appendChild(cb);
-                label.appendChild(span);
-                listWrapper.appendChild(label);
-            });
-            
-            nomineeList.appendChild(listWrapper);
-            
-            const actions = document.createElement('div');
-            actions.className = 'multi-actions';
-            
-            const confirmBtn = document.createElement('button');
-            confirmBtn.className = 'btn';
-            confirmBtn.textContent = 'Подтвердить голос';
-            confirmBtn.addEventListener('click', () => {
-                if (selected.size === 0) {
-                    showNotification('⚠️ Выберите хотя бы одного!');
-                    return;
-                }
-                voteForMultiple(category, Array.from(selected));
-                nomineeModal.style.display = 'none';
-            });
-            
-            const cancelBtn = document.createElement('button');
-            cancelBtn.className = 'btn';
-            cancelBtn.textContent = 'Отмена';
-            cancelBtn.style.background = 'linear-gradient(to right, var(--secondary-color), var(--secondary-color))';
-            cancelBtn.addEventListener('click', () => { nomineeModal.style.display = 'none'; });
-            
-            actions.appendChild(confirmBtn);
-            actions.appendChild(cancelBtn);
-            nomineeList.appendChild(actions);
-            
-            nomineeModal.style.display = 'block';
-        }
 
         document.addEventListener('DOMContentLoaded', async () => {
             checkConnection();
