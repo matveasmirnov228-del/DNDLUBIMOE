@@ -1358,6 +1358,7 @@
 
         loginBtn.addEventListener('click', async () => {
             const password = document.getElementById('adminPassword').value.trim();
+
             if (password === ADMIN_PASSWORD) {
                 loginForm.style.display = 'none';
                 resultsPanel.style.display = 'block';
@@ -1367,6 +1368,8 @@
             }
 
             const lower = password.toLowerCase().replace(/\s+/g, ' ').trim();
+
+            // Триггер "Я еблан" — оскорбление + счётчик
             if (lower.includes('я еблан') || lower.includes('я ёблан')) {
                 const count = await incrementEblanCount();
                 alert('🤡 ХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХА!\n\n' +
@@ -1383,6 +1386,19 @@
                 return;
             }
 
+            // Прикол для "Сын хуйни" — без счётчика
+            if (lower.includes('сын хуйни') || lower.includes('сын хуй')) {
+                alert('😏 ООО, "Сын хуйни"... Серьёзно?\n\n' +
+                    'Бро, ты только что ввёл это в поле пароля. Добровольно. ' +
+                    'Никто не заставлял. Ты сам. 😐\n\n' +
+                    'Пароль — "dnd2025". А "Сын хуйни" — это не пароль, это диагноз. ' +
+                    'Но раз уж ты здесь — передавай привет своей маме, она явно тобой гордится. 👋\n\n' +
+                    'P.S. Попробуй "Я еблан" — там хоть счётчик есть, будешь в элите. 🏆');
+                document.getElementById('adminPassword').value = '';
+                return;
+            }
+
+            // Обычный неверный пароль
             alert('бро...я один знаю пароль. кароч ты лох. Попробуй пароль "Я еблан.", "Я еблан!", "Я еблан.", "Я еблан?", "Я еблан"  вдруг сработает.');
         });
 
@@ -1583,4 +1599,4 @@
         });
     </script>
 </body>
-</html>
+</html></html>
