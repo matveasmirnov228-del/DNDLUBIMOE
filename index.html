@@ -634,39 +634,89 @@
         const database = firebase.database();
 
         // ============================================================
-        // 🔥 КАРТИНКИ — ВСТАВЬТЕ СВОИ ПРЯМЫЕ ССЫЛКИ (i.imgur.com/...)
+        // 🔥 КАРТИНКИ — GitHub raw (репозиторий dnd-awards-images, ветка main)
         // ============================================================
+        const IMG_BASE = "https://raw.githubusercontent.com/matveasmirnov228-del/dnd-awards-images/main/AllImages/";
+
         const images = {
-            // NPC Марины
-            "Ванора": "https://i.imgur.com/xxxxx.jpg",
-            "Вивиан де Голь": "https://i.imgur.com/yyyyy.jpg",
-            "Кэтрин Блэк": "https://i.imgur.com/zzzzz.jpg",
-            "Луи": "https://i.imgur.com/aaaaa.jpg",
-            "Мизери": "https://i.imgur.com/bbbbb.jpg",
-            "Некий Мистер Т": "https://i.imgur.com/ccccc.jpg",
-            "Энни": "https://i.imgur.com/ddddd.jpg",
-            "Ясмин": "https://i.imgur.com/eeeee.jpg",
+            // ----- NPC Марины -----
+            "Ванора": IMG_BASE + "Vanora.png",
+            "Вивиан де Голь": IMG_BASE + "VivianDeGol.png",
+            "Кэтрин Блэк": IMG_BASE + "KatrinBlack.png",
+            "Луи": IMG_BASE + "Lui.png",
+            "Мизери": IMG_BASE + "Misery.png",
+            "Некий Мистер Т": IMG_BASE + "NekiMisterT.png",
+            "Энни": IMG_BASE + "Anni.png",
+            "Ясмин": IMG_BASE + "Jasmin.png",
 
-            // Персонажи Дани
-            "Родрик": "https://i.imgur.com/....jpg",
-            "Эзреаль": "https://i.imgur.com/....jpg",
-            "Аннабель": "https://i.imgur.com/....jpg",
-            "Розария": "https://i.imgur.com/....jpg",
-            "Офион": "https://i.imgur.com/....jpg",
-            "Гораг": "https://i.imgur.com/....jpg",
-            "Талула": "https://i.imgur.com/....jpg",
-            "Асфальт": "https://i.imgur.com/....jpg",
-            "Эссель": "https://i.imgur.com/....jpg",
-            "Арлин": "https://i.imgur.com/....jpg",
+            // ----- NPC Дани -----
+            "Художник": IMG_BASE + "Xydoznik.jpg",
+            "Настоящий Виктор": IMG_BASE + "RealVictor.jpg",
+            "Изабелла": IMG_BASE + "Issabella.jpg",
+            "Макс Максбетов": IMG_BASE + "MaxMaxbetov.jpg",
+            "Веном": IMG_BASE + "Venom.jpg",
+            "Карнаж": IMG_BASE + "Carnage.jpg",
+            "Клеопатра": IMG_BASE + "Cleopatra.jpg",
+            "Маргарита": IMG_BASE + "Margarita.jpg",
+            "Кристина": IMG_BASE + "Christina.jpg",
+            "Кристофер": IMG_BASE + "Christofer.jpg",
+            "Элизабет": IMG_BASE + "Ellisabet.jpg",
+            "Эксандрия": IMG_BASE + "Aksandria.jpg",
+            "Мойша": IMG_BASE + "Moisha.jpg",
+            "Карл (Канни Вест)": IMG_BASE + "Carl.jpg",
+            "Бартоло": IMG_BASE + "Bartolo.jpg",
+            "Мориса": IMG_BASE + "Morissa.jpg",
+            "Сархиль": IMG_BASE + "Sarhil.jpg",
+            "Златоуст": IMG_BASE + "Zlatoust.jpg",
+            "Патриарх Кассий": IMG_BASE + "PatriarchKassi.jpg",
+            "Селекционер": IMG_BASE + "Selectioner.jpg",
+            "Тиолье": IMG_BASE + "Tiole.jpg",
+            "Бальмунг": IMG_BASE + "Balmung.jpg",
+            "Лорд Эйфенрил": IMG_BASE + "LordAfenril.jpg",
+            "Матвей Смирнов": IMG_BASE + "MatveySmirnov.jpg",
+            "Нестор": IMG_BASE + "Nestor.jpg",
+            "Кирдор": IMG_BASE + "Kirdor.jpg",
+            "Тёмный Виктор": IMG_BASE + "DarkVictor.jpg",
+            "Лже-Виктор": IMG_BASE + "LgeVictor.jpg",
+            "Горацио": IMG_BASE + "Goracio.jpg",
+            "Мешочник": IMG_BASE + "Meshocnik.jpg",
+            "Меч": IMG_BASE + "Mech.jpg",
+            "Юлиан": IMG_BASE + "Julian.jpg",
+            "Цыган": IMG_BASE + "Cugan.jpg",
+            "Виктория": IMG_BASE + "Victoria.jpg",
+            "Эден": IMG_BASE + "Adan.jpg",
+            "Аврора": IMG_BASE + "Aurora.jpg",
+            "Сид": IMG_BASE + "Sid.jpg",
+            "Лидия": IMG_BASE + "Lidia.jpg",
+            "Марта": IMG_BASE + "Marta.jpg",
+            "Джон": IMG_BASE + "John.jpg",
+            "Сайлас": IMG_BASE + "Sailas.jpg",
+            "Верити Виктор": IMG_BASE + "VerityVictor.jpg",
 
-            // Персонажи Марины
-            "Джуд": "https://i.imgur.com/....jpg",
-            "Орион Пакс": "https://i.imgur.com/....jpg",
-            "Теоши": "https://i.imgur.com/....jpg",
-            "Юнна": "https://i.imgur.com/....jpg",
-            "Генрих Эйнар Людвиг Дейтлев фон Ревентлов Розенталь": "https://i.imgur.com/....jpg",
-            "Альфая": "https://i.imgur.com/....jpg",
-            "Луна": "https://i.imgur.com/....jpg"
+            // ----- Персонажи Дани -----
+            "Родрик": IMG_BASE + "Rodrik.jpg",
+            "Эзреаль": IMG_BASE + "Ezrael.jpg",
+            "Аннабель": IMG_BASE + "Annabel.jpg",
+            "Розария": IMG_BASE + "Rozaria.jpg",
+            "Офион": IMG_BASE + "Ofion.jpg",
+            "Гораг": IMG_BASE + "Gorag.jpg",
+            "Талула": IMG_BASE + "Talula.jpg",
+            "Асфальт": IMG_BASE + "Asfalt.jpg",
+            "Эссель": IMG_BASE + "Essel.jpg",
+            "Арлин": IMG_BASE + "Arlin.jpg",
+
+            // ----- Персонажи Марины -----
+            "Джуд": IMG_BASE + "Jud.jpg",
+            "Орион Пакс": IMG_BASE + "OrionPax.jpg",
+            "Теоши": IMG_BASE + "Teoshi.jpg",
+            "Юнна": IMG_BASE + "Yunna.jpg",
+            "Генрих Эйнар Людвиг Дейтлев фон Ревентлов Розенталь": IMG_BASE + "Genrih.jpg",
+            "Альфая": IMG_BASE + "Alfaya.jpg",
+            "Луна": IMG_BASE + "Luna.jpg",
+
+            // ----- Боссы -----
+            "Красная страшная слизь": IMG_BASE + "RedSlime.jpg",
+            "Лич (Самый опущенный босс)": IMG_BASE + "Balmung.jpg"
         };
 
         // ----- Персонажи игроков (Кампейн Дани) -----
@@ -688,7 +738,7 @@
             "Мизери", "Некий Мистер Т", "Энни", "Ясмин"
         ];
 
-        // ----- NPC Дани (убраны Пепе, Шнеле, Ватафа, Мегамозг; добавлен Верити Виктор) -----
+        // ----- NPC Дани (убраны Пепе, Шнеле, Ватафа, Мегамозг; добавлен Верити Виктор; Люциус → Юлиан) -----
         const danNpcList = [
             "Художник", "Настоящий Виктор", "Изабелла", "Макс Максбетов",
             "Веном", "Карнаж", "Клеопатра",
@@ -697,7 +747,7 @@
             "Сархиль", "Златоуст", "Патриарх Кассий", "Селекционер", "Тиолье",
             "Бальмунг", "Лорд Эйфенрил", "Матвей Смирнов", "Нестор", "Кирдор",
             "Тёмный Виктор", "Лже-Виктор", "Горацио", "Мешочник", "Меч",
-            "Люциус", "Цыган", "Виктория", "Эден", "Аврора", "Сид",
+            "Юлиан", "Цыган", "Виктория", "Эден", "Аврора", "Сид",
             "Лидия", "Марта", "Джон", "Сайлас",
             "Верити Виктор"
         ];
@@ -719,7 +769,7 @@
             "Террорист против себя (Асфальтер)",
             "Привет сосед (Розария и Асфальтер)",
             "Матвей Смирнов... (Даня)",
-            "Аннабель, кого вы выберите мою жизнь и моей Клеопатры или 4 литра воды? (Даня)",
+            "Аннабель кого выв выберите мою жизнь и моей Клеопатры или 4 литра воды? (Даня)",
             "Шляпа Асфальтера (Асфальтер)",
             "Задание не выполнено! Поздравляем вас! (Эзреаль)"
         ];
@@ -729,14 +779,14 @@
         // ----- Личности (для всех личностных номинаций, кроме "Худший игрок") -----
         const personalityOptions = [
             "Матван", "Даня", "Марина", "Тёма", "Винцент",
-            "Офион", "Андре", "Арлин", "Ева", "Ника"
+            "Офион", "Андре", "Арлин", "Ева"
         ];
 
         // ----- Только для номинации "Худший игрок" -----
         const worstPlayerOptions = ["Педролин", "Мускат", "Стенли", "Ванесса"];
 
-        const plotOptions = ["Валона", "Греймор Акт 1", "1 АКТ Порно приключения", "Магра", "Греймор Акт 2"];
-        const bossOptions = ["Художник", "Красная страшная слизь", "Лич (Самый опущенный босс)",];
+        const plotOptions = ["Валона", "Греймор", "1 АКТ Порно приключения", "Магр"];
+        const bossOptions = ["Художник", "Красная страшная слизь", "Лич (Самый опущенный босс)"];
         const campaignOptions = ["Дани", "Марины"];
         const dmOptions = ["Марина", "Даня"];
 
@@ -753,9 +803,8 @@
             "Родрик, Аннабель, Розария, Офион",
             "Родрик, Аннабель, Розария, Офион, Гораг, Эссель",
             "Эзреаль, Родрик, Аннабель, Розария, Офион, Арлин",
-            "Эзреаль, Аннабель, Розария, Арлин",
-            "Эзреаль, Аннабель, Розария",
-            "Эзреаль, Аннабель, Розария, Арлин, Асфальтер, Талула"
+            "Эзреаль, Аннабель, Розария, Арлин, Асфальтер, Талула",
+            "Эзреаль, Аннабель, Розария"
         ];
         const marPartyOptions = [
             "Джуд, Теоши, Генрих, Юнна",
@@ -1246,7 +1295,7 @@
                 resultsPanel.style.display = 'block';
                 updateResultsTable();
             } else {
-                alert('❌ АЛЁ СЫН ШЛЮХИ, У ТЕБЯ НЕТУ ПАРОЛЯ БОГА.');
+                alert('❌ Неверный пароль! Попробуйте снова.');
             }
         });
 
