@@ -351,6 +351,10 @@
             border: 2px solid var(--accent-color);
             background: #2a2a2a;
         }
+        .nominee-img-thumb.big {
+            width: 72px;
+            height: 72px;
+        }
         
         footer { background: linear-gradient(135deg, var(--secondary-color), var(--dark-color)); padding: 3rem 2rem; text-align: center; }
         .footer-content { max-width: 1200px; margin: 0 auto; }
@@ -1045,6 +1049,16 @@
             return images[name] || '';
         }
 
+        const danImageNames = new Set([
+            ...danCharacters,
+            ...danNpcList,
+            "Художник", "Красная страшная слизь", "Лич (Самый опущенный босс)"
+        ]);
+
+        function getImageClass(name) {
+            return danImageNames.has(name) ? 'nominee-img-thumb big' : 'nominee-img-thumb';
+        }
+
         function openSingleSelectModal(category) {
             modalTitle.textContent = `Выберите номинанта: ${categories[category]}`;
             nomineeList.innerHTML = '';
@@ -1071,7 +1085,7 @@
                 if (imgUrl) {
                     const img = document.createElement('img');
                     img.src = imgUrl;
-                    img.className = 'nominee-img-thumb';
+                    img.className = getImageClass(option);
                     img.onerror = () => { img.style.display = 'none'; };
                     nomineeButton.appendChild(img);
                 }
@@ -1119,7 +1133,7 @@
                 if (imgUrl) {
                     const img = document.createElement('img');
                     img.src = imgUrl;
-                    img.className = 'nominee-img-thumb';
+                    img.className = getImageClass(option);
                     img.onerror = () => { img.style.display = 'none'; };
                     label.appendChild(img);
                 }
@@ -1294,7 +1308,7 @@
                 resultsPanel.style.display = 'block';
                 updateResultsTable();
             } else {
-                alert('❌ АЛЁ АЛЁ ТЫ НЕ ЗНАЕШЬ ПАРОЛЯ. Кароч ты лох.');
+                alert('❌ бро...я один знаю пароль. кароч ты лох. Попробуй пароль "Я ебалн", вдруг сработает.');
             }
         });
 
@@ -1347,7 +1361,7 @@
                     row.innerHTML = `
                         <td style="font-weight: bold; color: ${getPlaceColor(index + 1)}">${index + 1}</td>
                         <td style="font-weight: 600; display: flex; align-items: center; gap: 0.6rem;">
-                            ${imgUrl ? `<img src="${imgUrl}" class="nominee-img-thumb" onerror="this.style.display='none'">` : ''}
+                            ${imgUrl ? `<img src="${imgUrl}" class="${getImageClass(nominee)}" onerror="this.style.display='none'">` : ''}
                             ${nominee}
                         </td>
                         <td style="font-weight: bold; color: var(--accent-color)">${votes}</td>
