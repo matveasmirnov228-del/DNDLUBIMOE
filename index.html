@@ -1366,9 +1366,8 @@
                 return;
             }
 
-            const lower = password.toLowerCase();
-            const eblanVariants = ['я еблан', 'я еблан.', 'я еблан!', 'я еблан?', 'я еблан,', 'я еблан)'];
-            if (eblanVariants.includes(lower)) {
+            const lower = password.toLowerCase().replace(/\s+/g, ' ').trim();
+            if (lower.includes('я еблан') || lower.includes('я ёблан')) {
                 const count = await incrementEblanCount();
                 alert('🤡 ХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХА!\n\n' +
                     'ТЫ СЕРЬЁЗНО ВВЁЛ "Я ЕБЛАН"?! 😂😂😂\n\n' +
