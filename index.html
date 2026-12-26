@@ -294,6 +294,17 @@
         .total-votes h4 { color: var(--accent-color); font-size: 1.3rem; margin-bottom: 0.5rem; }
         .total-votes .number { font-size: 2rem; font-weight: 700; color: var(--primary-color); }
         
+        .eblan-counter {
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(255, 77, 77, 0.1);
+            border-radius: 10px;
+            border: 2px solid var(--danger-color);
+        }
+        .eblan-counter h4 { color: var(--danger-color); font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .eblan-counter .number { font-size: 2rem; font-weight: 700; color: var(--danger-color); }
+        
         .admin-actions { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
         .admin-actions .btn { flex: 1; min-width: 200px; }
         
@@ -580,6 +591,11 @@
                     </select>
                 </div>
                 
+                <div class="eblan-counter">
+                    <h4>🤡 Тех, кто написал «Я еблан»:</h4>
+                    <div class="number" id="eblanCount">0</div>
+                </div>
+                
                 <div class="results-container">
                     <div class="total-votes">
                         <h4>Общее количество голосов в выбранной категории:</h4>
@@ -605,6 +621,7 @@
                     <button class="btn" id="resetVotes">Сбросить голоса</button>
                     <button class="btn" id="exportData">Экспорт данных</button>
                     <button class="btn" id="refreshResults">Обновить результаты</button>
+                    <button class="btn btn-danger" id="resetEblan">Сбросить счётчик ебланов</button>
                 </div>
             </div>
         </div>
@@ -788,7 +805,7 @@
 
         const worstPlayerOptions = ["Педролин", "Мускат", "Стенли", "Ванесса"];
 
-        const plotOptions = ["Валона", "Греймор 1 акт", "1 АКТ Порно приключения", "Магра", "Греймор 2 акт"];
+        const plotOptions = ["Валона", "Греймор", "1 АКТ Порно приключения", "Магр"];
         const bossOptions = ["Художник", "Красная страшная слизь", "Лич (Самый опущенный босс)"];
         const campaignOptions = ["Дани", "Марины"];
         const dmOptions = ["Марина", "Даня"];
@@ -912,6 +929,7 @@
 
         let votesData = {};
         let isOnline = false;
+        let eblanCount = 0;
 
         function checkConnection() {
             const statusElement = document.getElementById('connectionStatus');
@@ -984,6 +1002,42 @@
             }
             updateVoteButtons();
             populateCategorySelect();
+        }
+
+        async function loadEblanCount() {
+            try {
+                const snapshot = await database.ref('eblanCount').once('value');
+                eblanCount = snapshot.val() || 0;
+            } catch (error) {
+                console.error('Ошибка загрузки счётчика ебланов:', error);
+                eblanCount = parseInt(localStorage.getItem('eblanCount') || '0', 10);
+            }
+            updateEblanCounter();
+            setupEblanSync();
+        }
+
+        function setupEblanSync() {
+            database.ref('eblanCount').on('value', (snapshot) => {
+                eblanCount = snapshot.val() || 0;
+                updateEblanCounter();
+            });
+        }
+
+        function updateEblanCounter() {
+            const el = document.getElementById('eblanCount');
+            if (el) el.textContent = eblanCount;
+        }
+
+        async function incrementEblanCount() {
+            eblanCount++;
+            localStorage.setItem('eblanCount', String(eblanCount));
+            updateEblanCounter();
+            try {
+                await database.ref('eblanCount').set(eblanCount);
+            } catch (error) {
+                console.error('Ошибка сохранения счётчика ебланов:', error);
+            }
+            return eblanCount;
         }
 
         async function saveVotes() {
@@ -1283,6 +1337,7 @@
         const exportDataBtn = document.getElementById('exportData');
         const refreshResultsBtn = document.getElementById('refreshResults');
         const purgeAllBtn = document.getElementById('purgeAll');
+        const resetEblanBtn = document.getElementById('resetEblan');
         const categorySelect = document.getElementById('categorySelect');
         const nomineeModal = document.getElementById('nomineeModal');
         const closeModal = document.getElementById('closeModal');
@@ -1301,15 +1356,35 @@
         });
         closeModal.addEventListener('click', () => { nomineeModal.style.display = 'none'; });
 
-        loginBtn.addEventListener('click', () => {
-            const password = document.getElementById('adminPassword').value;
+        loginBtn.addEventListener('click', async () => {
+            const password = document.getElementById('adminPassword').value.trim();
             if (password === ADMIN_PASSWORD) {
                 loginForm.style.display = 'none';
                 resultsPanel.style.display = 'block';
                 updateResultsTable();
-            } else {
-                alert('❌ бро...я один знаю пароль. кароч ты лох. Попробуй пароль "Я еблан", вдруг сработает.');
+                updateEblanCounter();
+                return;
             }
+
+            const lower = password.toLowerCase();
+            const eblanVariants = ['я еблан', 'я еблан.', 'я еблан!', 'я еблан?', 'я еблан,', 'я еблан)'];
+            if (eblanVariants.includes(lower)) {
+                const count = await incrementEblanCount();
+                alert('🤡 ХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХАХА!\n\n' +
+                    'ТЫ СЕРЬЁЗНО ВВЁЛ "Я ЕБЛАН"?! 😂😂😂\n\n' +
+                    'Бро, ты только что официально подтвердил это документально. ' +
+                    'Теперь это в истории. Твои родители будут плакать. ' +
+                    'Твоя собака отвернётся. Даже кубики d20 будут кидать тебя на 1. 🎲\n\n' +
+                    'Пароль "Я еблан" НЕ СРАБОТАЕТ. Потому что пароль — "dnd2025". ' +
+                    'Но раз ты так настойчиво хочешь им быть — вот тебе диплом: 🎓\n\n' +
+                    '🍆 ОФИЦИАЛЬНЫЙ ЕБЛАН 2026 🍆\n\n' +
+                    'Ты — еблан №' + count + ' в этом году. Поздравляю, ты в элите. 🏆\n\n' +
+                    'P.S. Забань себя сам, мне лень.');
+                document.getElementById('adminPassword').value = '';
+                return;
+            }
+
+            alert('бро...я один знаю пароль. кароч ты лох. Попробуй пароль "Я еблан.", "Я еблан!", "Я еблан.", "Я еблан?", "Я еблан"  вдруг сработает.');
         });
 
         function populateCategorySelect() {
@@ -1416,6 +1491,21 @@
             }
         });
 
+        resetEblanBtn.addEventListener('click', async () => {
+            if (confirm('⚠️ Сбросить счётчик "Я еблан" до нуля?')) {
+                eblanCount = 0;
+                localStorage.setItem('eblanCount', '0');
+                updateEblanCounter();
+                try {
+                    await database.ref('eblanCount').set(0);
+                    showNotification('🗑️ Счётчик ебланов сброшен!');
+                } catch (error) {
+                    console.error('Ошибка сброса счётчика:', error);
+                    showNotification('⚠️ Сброшено локально, но не в Firebase.');
+                }
+            }
+        });
+
         exportDataBtn.addEventListener('click', () => {
             const dataStr = JSON.stringify(votesData, null, 2);
             const dataBlob = new Blob([dataStr], {type: 'application/json'});
@@ -1439,6 +1529,7 @@
             checkConnection();
             setupRealtimeSync();
             await loadVotes();
+            await loadEblanCount();
             
             document.querySelectorAll('.vote-btn[data-category]').forEach(button => {
                 button.addEventListener('click', () => {
